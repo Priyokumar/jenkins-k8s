@@ -1,0 +1,26 @@
+controller:
+  admin:
+    username: "admin"
+    password: "admin"
+    createSecret: true
+  ingress:
+    enabled: true
+    hostName: jenkins.local
+    annotations:
+      kubernetes.io/ingress.class: traefik
+    tls:
+    - hosts:
+      - jenkins.local
+      secretName: jenkins-tls
+  serviceType: ClusterIP
+  nodeSelector:
+    jenkins: enabled
+persistence:
+  enabled: true
+  existingClaim: jenkins-pvc # <-- your PVC name
+  storageClass: "jenkins-pv" # empty string disables dynamic provisioning
+  accessMode: "ReadWriteOnce"
+  size: "10Gi" # won't matter since we're using existingClaim
+  annotations: {}
+  volumes: []
+  mounts: []
